@@ -33,12 +33,10 @@ h1 {
   padding: 2.5rem 1rem;
   border: 2px dashed var(--bordo);
   border-radius: 12px;
-  cursor: pointer;
   text-align: center;
   transition: border-color 0.15s, background 0.15s;
 }
 
-.zona:hover,
 .zona.sopra {
   border-color: var(--accento);
   background: color-mix(in srgb, var(--accento) 8%, transparent);
@@ -53,6 +51,31 @@ h1 {
 
 .zona span {
   color: var(--tenue);
+}
+
+.scelte {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.bottone {
+  position: relative;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--accento);
+  border-radius: 8px;
+  color: var(--accento);
+  cursor: pointer;
+}
+
+.bottone:hover {
+  background: color-mix(in srgb, var(--accento) 10%, transparent);
+}
+
+.bottone[hidden] {
+  display: none;
 }
 
 .comandi {

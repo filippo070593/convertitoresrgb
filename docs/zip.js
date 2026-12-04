@@ -11,8 +11,10 @@ function oraDos(d) {
 }
 
 // I nomi uguali (anche solo per maiuscole, come li vede macOS) diventano "nome (2).jpg".
+// Il nome può contenere cartelle ("Vacanze/Giorno 1/IMG.jpg"): il numero va sul file.
 function nomeUnico(nome, usati) {
-  const punto = nome.lastIndexOf('.');
+  const inizioFile = nome.lastIndexOf('/') + 1;
+  const punto = nome.lastIndexOf('.') > inizioFile ? nome.lastIndexOf('.') : -1;
   const base = punto > 0 ? nome.slice(0, punto) : nome;
   const ext = punto > 0 ? nome.slice(punto) : '';
   let candidato = nome;

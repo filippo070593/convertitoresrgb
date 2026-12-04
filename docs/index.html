@@ -13,12 +13,18 @@
     <p class="sottotitolo">Scegli le foto: quelle in Display P3, Adobe RGB o altri profili vengono convertite in sRGB, quelle già in sRGB restano intatte.
       La conversione avviene nel browser: le foto non lasciano il tuo dispositivo.</p>
 
-    <label id="zona" class="zona" for="scelta">
-      <input id="scelta" type="file" multiple
-             accept="image/*,.heic,.heif">
-      <strong>Trascina qui le foto</strong>
-      <span>oppure fai clic per sceglierle</span>
-    </label>
+    <div id="zona" class="zona">
+      <strong>Trascina qui foto o cartelle</strong>
+      <span>anche con sottocartelle: lo ZIP tiene la stessa struttura</span>
+      <div class="scelte">
+        <label class="bottone">Scegli foto
+          <input id="scelta" type="file" multiple accept="image/*,.heic,.heif">
+        </label>
+        <label class="bottone" id="perCartella">Scegli una cartella
+          <input id="sceltaCartella" type="file" webkitdirectory multiple>
+        </label>
+      </div>
+    </div>
 
     <div class="comandi">
       <label>Formato

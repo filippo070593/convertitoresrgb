@@ -1,8 +1,11 @@
 import { creaZip } from './zip.js';
 import { convertiFile } from './converti.js';
+import { percorsoUscita } from './percorsi.js';
+import { daFileScelti, daCartellaScelta, daTrascinamento } from './raccolta.js';
 
 const $ = (selettore) => document.querySelector(selettore);
 const scelta = $('#scelta');
+const sceltaCartella = $('#sceltaCartella');
 const zona = $('#zona');
 const formato = $('#formato');
 const bottoneConverti = $('#converti');
@@ -20,6 +23,7 @@ const ESITI = {
 };
 
 let foto = [];
+let ignorati = 0; // file non foto trovati nelle cartelle
 let inCorso = false;
 
 function disegna(voce) {
@@ -28,7 +32,7 @@ function disegna(voce) {
   if (voce.stato === 'fatta') voce.riga.dataset.azione = voce.azione;
   else delete voce.riga.dataset.azione;
 
-  nome.textContent = voce.file.name;
+  nome.textContent = voce.percorso;
   // undefined: formato di cui non leggiamo il profilo; null: la foto non ne ha.
   const nomeProfilo = voce.profilo === undefined ? 'non letto' : voce.profilo ?? 'nessuno';
   profilo.textContent = voce.stato === 'fatta' ? nomeProfilo : '';
@@ -64,23 +68,26 @@ function aggiorna() {
 
   const parti = [
     [foto.length, 'foto'],
-    [contaAzione('convertita'), 'convertite'],
+    [contaAzione('convertita'), contaAzione('convertita') === 1 ? 'convertita' : 'convertite'],
     [contaAzione('gia-srgb'), 'già in sRGB'],
     [contaAzione('senza-profilo'), 'senza profilo'],
     [conta('errore'), 'con errore'],
     [daFare, 'da convertire'],
+    [ignorati, ignorati === 1 ? 'file ignorato perché non è una foto' : 'file ignorati perché non sono foto'],
   ].filter(([n]) => n > 0);
   riepilogo.textContent = parti.map(([n, testo]) => `${n} ${testo}`).join(' · ');
 }
 
-function aggiungi(file) {
-  for (const f of file) {
+// voci: [{ file, percorso }], dove percorso tiene le cartelle ("Vacanze/Giorno 1/IMG.jpg").
+function aggiungi(voci, nuoviIgnorati = 0) {
+  for (const { file, percorso } of voci) {
     const riga = corpo.insertRow();
     for (let i = 0; i < 4; i++) riga.insertCell();
-    const voce = { file: f, stato: 'attesa', riga };
+    const voce = { file, percorso, stato: 'attesa', riga };
     foto.push(voce);
     disegna(voce);
   }
+  ignorati += nuoviIgnorati;
   aggiorna();
 }
 
@@ -140,7 +147,9 @@ async function scaricaZip() {
   bottoneZip.textContent = 'Preparo lo ZIP…';
   try {
     const fatte = foto.filter((v) => v.stato === 'fatta');
-    scarica(await creaZip(fatte.map((v) => ({ nome: v.nome, dati: v.blob }))), 'foto-srgb.zip');
+    // Nello ZIP ogni foto torna nella sua cartella, con la stessa struttura di partenza.
+    const voci = fatte.map((v) => ({ nome: percorsoUscita(v.percorso, v.nome), dati: v.blob }));
+    scarica(await creaZip(voci), 'foto-srgb.zip');
   } catch (errore) {
     alert(errore.message);
   } finally {
@@ -152,13 +161,22 @@ async function scaricaZip() {
 function svuota() {
   for (const voce of foto) if (voce.url) URL.revokeObjectURL(voce.url);
   foto = [];
+  ignorati = 0;
   corpo.replaceChildren();
   aggiorna();
 }
 
 scelta.addEventListener('change', () => {
-  aggiungi(scelta.files);
+  aggiungi(daFileScelti(scelta.files));
   scelta.value = ''; // così si possono riscegliere gli stessi file
+});
+
+// Su iPhone non si possono scegliere cartelle: il pulsante sparisce.
+if (!('webkitdirectory' in sceltaCartella)) $('#perCartella').hidden = true;
+sceltaCartella.addEventListener('change', () => {
+  const { foto: nuove, ignorati: saltati } = daCartellaScelta(sceltaCartella.files);
+  aggiungi(nuove, saltati);
+  sceltaCartella.value = '';
 });
 
 // Senza preventDefault il browser aprirebbe la foto trascinata al posto della pagina.
@@ -168,7 +186,9 @@ zona.addEventListener('dragover', () => zona.classList.add('sopra'));
 zona.addEventListener('dragleave', () => zona.classList.remove('sopra'));
 zona.addEventListener('drop', (e) => {
   zona.classList.remove('sopra');
-  aggiungi(e.dataTransfer.files);
+  daTrascinamento(e.dataTransfer)
+    .then(({ foto: nuove, ignorati: saltati }) => aggiungi(nuove, saltati))
+    .catch((errore) => alert(`Non riesco a leggere i file trascinati: ${errore.message}`));
 });
 
 // Cambiando formato le foto già pronte vanno rifatte nel formato nuovo.

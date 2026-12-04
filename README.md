@@ -19,6 +19,7 @@ Funziona da Mac, Windows, iPhone e Android.
 - Formato: «Mantieni quello della foto» tiene JPEG e PNG; gli altri (HEIC, WebP…) escono in JPEG. Con «JPEG» escono tutte in JPEG.
 - I JPEG riscritti hanno qualità 95, il profilo sRGB incorporato e gli EXIF dell'originale (data, fotocamera, GPS), con l'orientamento già applicato ai pixel.
 - I PNG ricevono il chunk `sRGB`.
+- Si possono trascinare o scegliere anche cartelle, con sottocartelle a qualsiasi livello: nello ZIP ogni foto torna nella sua cartella, con la stessa struttura (`Vacanze/Giorno 1/Sera/IMG_0001.jpg`). Dalle cartelle si prendono solo le foto; video, `.DS_Store`, `.AAE` e RAW vengono saltati e contati nel riepilogo. Su iPhone Safari non permette di scegliere cartelle.
 - Ogni foto si scarica dalla sua riga, oppure tutte insieme con «Scarica tutte (.zip)». Lo ZIP non comprime (le foto lo sono già) e regge fino a 4 GB.
 - Cambiando formato dopo una conversione, le foto già pronte tornano «Da convertire».
 
