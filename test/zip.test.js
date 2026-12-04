@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { creaZip } from '../public/zip.js';
+import { creaZip } from '../docs/zip.js';
 
 const run = promisify(execFile);
 

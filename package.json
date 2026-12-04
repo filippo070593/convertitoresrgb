@@ -1,7 +1,7 @@
 {
   "name": "convertitoresrgb",
   "version": "1.0.0",
-  "description": "Piccola interfaccia web per convertire le foto in sRGB (macOS, usa sips)",
+  "description": "Pagina web che converte le foto in sRGB nel browser",
   "type": "module",
   "private": true,
   "scripts": {

@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Convertitore sRGB</title>
-  <link rel="stylesheet" href="/stile.css">
-  <script type="module" src="/app.js"></script>
+  <link rel="stylesheet" href="./stile.css">
+  <script type="module" src="./app.js"></script>
 </head>
 <body>
   <main>
     <h1>Convertitore sRGB</h1>
-    <p class="sottotitolo">Scegli le foto: quelle in Display P3, Adobe RGB o altri profili vengono convertite in sRGB, quelle già in sRGB restano intatte.</p>
+    <p class="sottotitolo">Scegli le foto: quelle in Display P3, Adobe RGB o altri profili vengono convertite in sRGB, quelle già in sRGB restano intatte.
+      La conversione avviene nel browser: le foto non lasciano il tuo dispositivo.</p>
 
     <label id="zona" class="zona" for="scelta">
       <input id="scelta" type="file" multiple
-             accept="image/*,.heic,.heif,.dng,.cr2,.cr3,.nef,.arw,.raf,.orf,.rw2">
+             accept="image/*,.heic,.heif">
       <strong>Trascina qui le foto</strong>
       <span>oppure fai clic per sceglierle</span>
     </label>

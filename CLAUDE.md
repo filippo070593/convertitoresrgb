@@ -1,8 +1,11 @@
 # Convertitore sRGB
 
-Node senza dipendenze (`src/server.js`, `src/converti.js`) più la pagina in `public/`. La conversione la fa `sips` di macOS. Test con `npm test` (node:test).
+Pagina statica in `docs/`, pubblicata da GitHub Pages (branch `main`, cartella `/docs`): https://filippo070593.github.io/convertitoresrgb/. La conversione avviene nel browser (canvas sRGB); `src/server.js` serve solo `docs/` per provarla in locale. Test con `npm test` (node:test), solo su macOS.
 
-- `sips -s format bmp` su un file con profilo converte già i colori in sRGB: per leggere i pixel veri nei test si decodifica il PNG (`test/helpers/png.js`).
-- Il test dell'interfaccia pilota Chrome headless via CDP con il `WebSocket` di Node e un profilo in `mkdtemp`. Chrome parte con `detached: true` e alla fine si uccide tutto il gruppo (`process.kill(-pid)`): uccidendo solo il principale, il servizio di rete continua a scrivere nel profilo e `rm` dà ENOTEMPTY o lascia la cartella.
-- Senza `-s formatOptions` sips riscrive i JPEG a qualità più bassa (un file da 597 KB a qualità 95 diventava 398 KB): il codice usa 95.
-- `sips -g format` su un file che non è un'immagine risponde con l'estensione e codice 0: l'immagine si riconosce da `pixelWidth`, che lì è `<nil>`.
+- Nella pagina solo percorsi relativi (`./app.js`): su Pages il sito sta sotto `/convertitoresrgb/`. C'è un test che lo controlla.
+- `sips` serve solo nei test, come verifica indipendente (profili, pixel). `sips -s format bmp` su un file con profilo converte già i colori in sRGB: i pixel veri si leggono decodificando il PNG (`test/helpers/png.js`).
+- sips scrive nei PNG anche un chunk `cICP`, che per la specifica vale più di `iCCP` e `sRGB`: va letto per primo e tolto quando si marca sRGB.
+- `sips -g orientation` non legge un EXIF scritto a mano nei JPEG: l'orientamento si controlla con `test/helpers/jpeg.js` e con le dimensioni dopo la rotazione fatta dal browser.
+- Il test della pagina pilota Chrome headless via CDP con il `WebSocket` di Node e un profilo in `mkdtemp`. Chrome parte con `detached: true` e alla fine si uccide tutto il gruppo (`process.kill(-pid)`): uccidendo solo il principale, il servizio di rete continua a scrivere nel profilo e `rm` dà ENOTEMPTY o lascia la cartella.
+- Con `Browser.setDownloadBehavior` `allow`, Chrome headless sovrascrive un download con lo stesso nome invece di creare `nome (1).zip`: il test svuota la cartella dei download prima di ogni ZIP.
+- `URL_PAGINA=<url> node --test test/interfaccia.test.js` prova il sito pubblicato.

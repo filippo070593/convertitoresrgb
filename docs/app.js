@@ -1,4 +1,5 @@
 import { creaZip } from './zip.js';
+import { convertiFile } from './converti.js';
 
 const $ = (selettore) => document.querySelector(selettore);
 const scelta = $('#scelta');
@@ -28,7 +29,9 @@ function disegna(voce) {
   else delete voce.riga.dataset.azione;
 
   nome.textContent = voce.file.name;
-  profilo.textContent = voce.stato === 'fatta' ? voce.profilo || 'nessuno' : '';
+  // undefined: formato di cui non leggiamo il profilo; null: la foto non ne ha.
+  const nomeProfilo = voce.profilo === undefined ? 'non letto' : voce.profilo ?? 'nessuno';
+  profilo.textContent = voce.stato === 'fatta' ? nomeProfilo : '';
   esito.textContent = {
     attesa: 'Da convertire',
     corso: 'In conversione…',
@@ -91,25 +94,18 @@ async function convertiUna(voce) {
   voce.stato = 'corso';
   disegna(voce);
   try {
-    const parametri = new URLSearchParams({ nome: voce.file.name, formato: formato.value });
-    const risposta = await fetch(`/api/converti?${parametri}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/octet-stream' },
-      body: voce.file,
+    const esito = await convertiFile(voce.file, { formato: formato.value });
+    Object.assign(voce, {
+      blob: esito.blob,
+      nome: esito.nome,
+      azione: esito.azione,
+      profilo: esito.profiloOriginale,
+      url: URL.createObjectURL(esito.blob),
+      stato: 'fatta',
     });
-    if (!risposta.ok) {
-      const dettaglio = await risposta.json().catch(() => null);
-      throw new Error(dettaglio?.errore ?? `Errore del server (${risposta.status})`);
-    }
-    voce.blob = await risposta.blob();
-    voce.nome = decodeURIComponent(risposta.headers.get('x-nome'));
-    voce.azione = risposta.headers.get('x-azione');
-    voce.profilo = decodeURIComponent(risposta.headers.get('x-profilo-originale') ?? '');
-    voce.url = URL.createObjectURL(voce.blob);
-    voce.stato = 'fatta';
   } catch (errore) {
     voce.stato = 'errore';
-    voce.errore = errore instanceof TypeError ? 'Server non raggiungibile: è ancora acceso?' : errore.message;
+    voce.errore = errore.message;
   }
   disegna(voce);
   aggiorna();
