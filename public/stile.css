@@ -1,0 +1,135 @@
+:root {
+  color-scheme: light dark;
+  --accento: #2f6fed;
+  --bordo: color-mix(in srgb, currentColor 18%, transparent);
+  --tenue: color-mix(in srgb, currentColor 60%, transparent);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem 4rem;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+}
+
+.sottotitolo {
+  margin: 0 0 1.5rem;
+  color: var(--tenue);
+}
+
+.zona {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 2.5rem 1rem;
+  border: 2px dashed var(--bordo);
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.zona:hover,
+.zona.sopra {
+  border-color: var(--accento);
+  background: color-mix(in srgb, var(--accento) 8%, transparent);
+}
+
+.zona input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.zona span {
+  color: var(--tenue);
+}
+
+.comandi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.comandi label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+}
+
+button,
+select {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+}
+
+button {
+  border: 1px solid var(--accento);
+  background: var(--accento);
+  color: white;
+  cursor: pointer;
+}
+
+button.secondario {
+  background: transparent;
+  color: inherit;
+  border-color: var(--bordo);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.riepilogo {
+  min-height: 1.2em;
+  color: var(--tenue);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--bordo);
+  overflow-wrap: anywhere;
+}
+
+th {
+  font-weight: 600;
+  color: var(--tenue);
+}
+
+tr[data-stato="corso"] td:nth-child(3) {
+  color: var(--accento);
+}
+
+tr[data-stato="errore"] td:nth-child(3) {
+  color: #d93025;
+}
+
+tr[data-stato="fatta"] td:nth-child(3) {
+  color: #188038;
+}
+
+td a {
+  color: var(--accento);
+}

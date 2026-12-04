@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convertitore sRGB</title>
+  <link rel="stylesheet" href="/stile.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Convertitore sRGB</h1>
+    <p class="sottotitolo">Scegli le foto: quelle in Display P3, Adobe RGB o altri profili vengono convertite in sRGB, quelle già in sRGB restano intatte.</p>
+
+    <label id="zona" class="zona" for="scelta">
+      <input id="scelta" type="file" multiple
+             accept="image/*,.heic,.heif,.dng,.cr2,.cr3,.nef,.arw,.raf,.orf,.rw2">
+      <strong>Trascina qui le foto</strong>
+      <span>oppure fai clic per sceglierle</span>
+    </label>
+
+    <div class="comandi">
+      <label>Formato
+        <select id="formato">
+          <option value="originale">Mantieni quello della foto</option>
+          <option value="jpeg">JPEG</option>
+        </select>
+      </label>
+      <button id="converti" type="button" disabled>Converti in sRGB</button>
+      <button id="zip" type="button" disabled>Scarica tutte (.zip)</button>
+      <button id="svuota" type="button" class="secondario" disabled>Svuota</button>
+    </div>
+
+    <p id="riepilogo" class="riepilogo" aria-live="polite"></p>
+
+    <table id="elenco" hidden>
+      <thead>
+        <tr><th>Foto</th><th>Profilo di partenza</th><th>Esito</th><th></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+</body>
+</html>
